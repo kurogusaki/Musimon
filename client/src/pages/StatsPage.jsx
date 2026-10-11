@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { getLeaderboard, getMyStats, updateAccount } from '../api/auth';
+import { getLeaderboard, getMyStats, resetLeaderboard, updateAccount } from '../api/auth';
 import './StatsPage.css';
 
 const podiumLabels = ['1st place', '2nd place', '3rd place'];
@@ -148,7 +148,7 @@ function AccountSettings({ username, onUpdated }) {
   );
 }
 
-function SubmissionHistory({ submissions, loading, error }) {
+function SubmissionHistory({ submissions, loading, error, isAdmin }) {
   return (
     <section className="stats-submissions" aria-labelledby="submission-history-title">
       <div className="stats-section-heading">
@@ -162,8 +162,8 @@ function SubmissionHistory({ submissions, loading, error }) {
         <p className="stats-message stats-error" role="alert">{error}</p>
       ) : submissions.length === 0 ? (
         <div className="stats-empty">
-          <p>You haven’t submitted any songs yet.</p>
-          <Link className="brass-button" to="/submit">Submit a song</Link>
+          <p>{isAdmin ? 'Admin accounts do not enter monthly battles.' : 'You haven’t submitted any songs yet.'}</p>
+          {!isAdmin && <Link className="brass-button" to="/submit">Submit a song</Link>}
         </div>
       ) : (
         <div className="submission-history-list">
@@ -193,7 +193,60 @@ function SubmissionHistory({ submissions, loading, error }) {
   );
 }
 
-export default function StatsPage({ authenticated }) {
+function AdminLeaderboardTools({ onReset }) {
+  const [resetting, setResetting] = useState(false);
+  const [message, setMessage] = useState(null);
+
+  const handleReset = async () => {
+    const confirmed = window.confirm(
+      'Reset all player wins and points, and delete all tournament, duel, and vote records? Song submissions will be kept. This cannot be undone.'
+    );
+    if (!confirmed) return;
+
+    setResetting(true);
+    setMessage(null);
+    try {
+      const { data } = await resetLeaderboard();
+      onReset();
+      setMessage({ type: 'success', text: data.message });
+    } catch (error) {
+      setMessage({
+        type: 'error',
+        text: error.response?.data?.message || 'Could not reset the leaderboard. Please try again.',
+      });
+    } finally {
+      setResetting(false);
+    }
+  };
+
+  return (
+    <section className="stats-admin-tools" aria-labelledby="admin-tools-title">
+      <div>
+        <p className="eyebrow">ADMIN TOOLS</p>
+        <h2 id="admin-tools-title">Reset leaderboard</h2>
+        <p>
+          Clear player wins and points, along with all tournament, duel, and vote records.
+          Song submissions and account details will be kept.
+        </p>
+      </div>
+      <button
+        className="stats-reset-button"
+        type="button"
+        onClick={handleReset}
+        disabled={resetting}
+      >
+        {resetting ? 'Resetting...' : 'Reset leaderboard'}
+      </button>
+      {message && (
+        <p className={`stats-form-message ${message.type}`} role={message.type === 'error' ? 'alert' : 'status'}>
+          {message.text}
+        </p>
+      )}
+    </section>
+  );
+}
+
+export default function StatsPage({ authenticated, isAdmin }) {
   const [leaderboard, setLeaderboard] = useState([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(true);
   const [leaderboardError, setLeaderboardError] = useState('');
@@ -251,6 +304,8 @@ export default function StatsPage({ authenticated }) {
 
       <Leaderboard entries={leaderboard} loading={leaderboardLoading} error={leaderboardError} />
 
+      {isAdmin && <AdminLeaderboardTools onReset={() => { setLeaderboard([]); }} />}
+
       {authenticated ? (
         personalLoading ? (
           <p className="stats-message stats-personal-loading" role="status">Loading your stats...</p>
@@ -259,7 +314,7 @@ export default function StatsPage({ authenticated }) {
         ) : account && (
           <div className="stats-personal">
             <AccountSettings key={account.username} username={account.username} onUpdated={setAccount} />
-            <SubmissionHistory submissions={submissions} loading={false} error="" />
+            <SubmissionHistory submissions={submissions} loading={false} error="" isAdmin={isAdmin} />
           </div>
         )
       ) : (

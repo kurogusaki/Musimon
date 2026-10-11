@@ -125,7 +125,9 @@ const BattlePage = ({ isAdmin }) => {
             <span className="battle-count-number">{battle.entrantCount}</span>
             <span>{battle.entrantCount === 1 ? 'player signed up' : 'players signed up'}</span>
           </div>
-          {battle.hasSubmitted ? (
+          {isAdmin ? (
+            <p className="battle-notice">Admin accounts manage battles but do not submit songs.</p>
+          ) : battle.hasSubmitted ? (
             <p className="battle-notice">Your three songs are in. Check back after submissions close.</p>
           ) : (
             <Link className="brass-button" to="/submit">Submit your three songs</Link>
@@ -143,16 +145,25 @@ const BattlePage = ({ isAdmin }) => {
 
   if (!battle || battle.phase !== 'bracket') {
     const waitingForEntrants = battle?.phase === 'awaiting-entrants';
+    const wasReset = battle?.phase === 'reset';
     return (
       <main className="battle-state">
         <p className="eyebrow">{battle?.month?.toUpperCase()} BATTLE</p>
-        <h1>{waitingForEntrants ? 'Waiting for one more player.' : 'No one entered this month.'}</h1>
+        <h1>
+          {wasReset
+            ? 'This month’s tournament was reset.'
+            : waitingForEntrants
+              ? 'Waiting for one more player.'
+              : 'No one entered this month.'}
+        </h1>
         <p>
-          {waitingForEntrants
+          {wasReset
+            ? 'The leaderboard reset removed this month’s bracket and votes. Your song submissions remain saved, and the next monthly battle starts next month.'
+            : waitingForEntrants
             ? 'The bracket needs at least two players with three songs submitted.'
             : 'There were no complete three-song entries for this month’s battle.'}
         </p>
-        {waitingForEntrants && <Link className="brass-button" to="/submit">Submit your three songs</Link>}
+        {!isAdmin && waitingForEntrants && <Link className="brass-button" to="/submit">Submit your three songs</Link>}
       </main>
     );
   }

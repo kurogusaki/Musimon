@@ -37,7 +37,7 @@ const startServer = async () => {
     family: 4, // Force IPv4 to avoid Windows IPv6 "ghost" connections
   });
   console.log('✅ Successfully connected to MongoDB Atlas');
-  for (const modelName of ['User', 'Submission', 'Tournament', 'BattleMatch', 'BattleVote']) {
+  for (const modelName of ['User', 'Submission', 'Tournament', 'BattleMatch', 'BattleVote', 'TournamentReset']) {
     await mongoose.model(modelName).init();
   }
   await provisionAdmin();

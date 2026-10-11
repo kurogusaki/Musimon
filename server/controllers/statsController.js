@@ -1,6 +1,12 @@
 const bcrypt = require('bcryptjs');
+const mongoose = require('mongoose');
+const BattleMatch = require('../models/BattleMatch');
+const BattleVote = require('../models/BattleVote');
 const Submission = require('../models/Submission');
+const Tournament = require('../models/Tournament');
+const TournamentReset = require('../models/TournamentReset');
 const User = require('../models/User');
+const { getCurrentMonth } = require('../utils/tournament');
 
 const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -110,5 +116,43 @@ exports.updateAccount = async (req, res) => {
 
     console.error('ACCOUNT UPDATE FAILED:', error);
     res.status(500).json({ message: 'Could not update your account' });
+  }
+};
+
+exports.resetLeaderboard = async (req, res) => {
+  const session = await mongoose.startSession();
+  let resetCounts;
+
+  try {
+    await session.withTransaction(async () => {
+      const votes = await BattleVote.deleteMany({}, { session });
+      const matches = await BattleMatch.deleteMany({}, { session });
+      const tournaments = await Tournament.deleteMany({}, { session });
+      const users = await User.updateMany(
+        {},
+        { $set: { wins: 0, totalPoints: 0 } },
+        { session }
+      );
+      await TournamentReset.updateOne(
+        { month: getCurrentMonth() },
+        { $set: { resetAt: new Date() } },
+        { upsert: true, session }
+      );
+      resetCounts = {
+        votes: votes.deletedCount,
+        matches: matches.deletedCount,
+        tournaments: tournaments.deletedCount,
+        players: users.modifiedCount,
+      };
+    });
+    res.status(200).json({
+      message: 'The leaderboard and tournament records have been reset. Song submissions were kept.',
+      resetCounts,
+    });
+  } catch (error) {
+    console.error('LEADERBOARD RESET FAILED:', error);
+    res.status(500).json({ message: 'Could not reset the leaderboard. No changes were saved.' });
+  } finally {
+    await session.endSession();
   }
 };

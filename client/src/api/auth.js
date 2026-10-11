@@ -21,6 +21,7 @@ export const chooseBattleWinner = (matchId, winnerId) => API.put(`/battles/${mat
 export const getLeaderboard = () => API.get('/stats/leaderboard');
 export const getMyStats = () => API.get('/stats/me');
 export const updateAccount = (changes) => API.put('/stats/account', changes);
+export const resetLeaderboard = () => API.delete('/stats/leaderboard');
 export const logout = () => {
   localStorage.removeItem('token');
 };

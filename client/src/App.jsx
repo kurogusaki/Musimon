@@ -9,7 +9,7 @@ import StatsPage from './pages/StatsPage';
 import './styles/theme.css';
 import './App.css';
 
-function Navigation({ authStatus, onLogout }) {
+function Navigation({ authStatus, isAdmin, onLogout }) {
   return (
     <header className="site-header">
       <Link className="site-brand" to="/" aria-label="Musimon home">
@@ -19,8 +19,9 @@ function Navigation({ authStatus, onLogout }) {
 
       <nav className="main-navigation" aria-label="Main navigation">
         <NavLink to="/" end>Home</NavLink>
-        <NavLink to="/submit">Submit a song</NavLink>
-        <NavLink to="/battle">Battles</NavLink>
+        {!isAdmin && <NavLink to="/submit">Submit a song</NavLink>}
+        <NavLink to="/battle">Monthly Battle</NavLink>
+        <NavLink to="/custom-battle">Custom Battle</NavLink>
         <NavLink to="/stats">Stats</NavLink>
       </nav>
 
@@ -63,7 +64,7 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
 
   return (
     <div className="app-shell">
-      <Navigation authStatus={authStatus} onLogout={handleLogout} />
+      <Navigation authStatus={authStatus} isAdmin={isAdmin} onLogout={handleLogout} />
       {authStatus === 'checking' ? (
         <main className="state-page" role="status">Checking your session...</main>
       ) : authStatus === 'error' ? (
@@ -79,9 +80,11 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
           <Route
             path="/submit"
             element={
-              authStatus === 'authenticated'
+              authStatus === 'authenticated' && !isAdmin
                 ? <SubmissionPage />
-                : <Navigate to="/login?redirect=%2Fsubmit" replace />
+                : authStatus === 'authenticated'
+                  ? <Navigate to="/battle" replace />
+                  : <Navigate to="/login?redirect=%2Fsubmit" replace />
             }
           />
           <Route
@@ -92,14 +95,35 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
                 : <Navigate to="/login?redirect=%2Fbattle" replace />
             }
           />
+          <Route path="/custom-battle" element={<CustomBattlePage />} />
           <Route
             path="/stats"
-            element={<StatsPage authenticated={authStatus === 'authenticated'} />}
+            element={<StatsPage authenticated={authStatus === 'authenticated'} isAdmin={isAdmin} />}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       )}
     </div>
+  );
+}
+
+function CustomBattlePage() {
+  return (
+    <main className="wide-page info-page">
+      <p className="eyebrow">PLAY YOUR WAY</p>
+      <h1>Custom Battle</h1>
+      <p className="page-lead">
+        Set up a quick music battle with your friends. Custom battles are coming soon.
+      </p>
+      <div className="info-panel">
+        <span className="info-panel-mark" aria-hidden="true">✦</span>
+        <div>
+          <h2>Coming soon</h2>
+          <p>For now, join the monthly battle and see who takes the crown.</p>
+        </div>
+      </div>
+      <Link className="brass-button" to="/battle">Go to Monthly Battle</Link>
+    </main>
   );
 }
 

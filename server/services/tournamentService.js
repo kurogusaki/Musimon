@@ -3,6 +3,7 @@ const BattleMatch = require('../models/BattleMatch');
 const BattleVote = require('../models/BattleVote');
 const Submission = require('../models/Submission');
 const Tournament = require('../models/Tournament');
+const TournamentReset = require('../models/TournamentReset');
 const User = require('../models/User');
 const {
   createFirstRound,
@@ -229,6 +230,16 @@ const getBattleState = async (userId, date = new Date()) => {
       opensAt: submissionWindow.startsAt,
       entrantCount: entryCount,
       hasSubmitted: Boolean(userSubmission),
+      isAdmin: user?.role === 'admin',
+    };
+  }
+
+  const wasReset = await TournamentReset.exists({ month });
+  if (wasReset) {
+    return {
+      phase: 'reset',
+      month,
+      entrantCount: entryCount,
       isAdmin: user?.role === 'admin',
     };
   }

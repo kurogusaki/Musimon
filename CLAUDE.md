@@ -16,6 +16,7 @@ A MERN stack application for monthly music battles between friends.
 - `client/`: React components, state management, API services
 - Monthly submissions close after day 7; tournament brackets are created from complete three-song submissions.
 - Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in `server/.env` to provision the single admin account. The password is hashed before it is stored; no admin email address is needed.
+- Frontend design uses the Neo-Brutalism UI skill in `.claude/skills/neo-brutalism-ui/SKILL.md`; read it before building, editing, or reviewing UI.
 
 ## Git Conventions
 - Feature branches: `feature/feature-name`

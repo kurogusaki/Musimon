@@ -29,7 +29,6 @@ function Leaderboard({ entries, loading, error }) {
             {podium.map((player, index) => (
               <li className={`podium-place podium-place-${index + 1}`} key={player._id}>
                 <span className="podium-rank">{podiumLabels[index]}</span>
-                <span className="podium-medal" aria-hidden="true">{['♛', '♜', '♞'][index]}</span>
                 <h3>{player.username}</h3>
                 <p><strong>{player.wins}</strong> {player.wins === 1 ? 'monthly win' : 'monthly wins'}</p>
               </li>
@@ -101,7 +100,7 @@ function AccountSettings({ username, onUpdated }) {
         <div className="stats-field">
           <label htmlFor="stats-username">Username</label>
           <input
-            className="sp-input"
+            className="text-input"
             id="stats-username"
             value={form.username}
             minLength={3}
@@ -114,7 +113,7 @@ function AccountSettings({ username, onUpdated }) {
         <div className="stats-field">
           <label htmlFor="stats-current-password">Current password</label>
           <input
-            className="sp-input"
+            className="text-input"
             id="stats-current-password"
             type="password"
             value={form.currentPassword}
@@ -126,7 +125,7 @@ function AccountSettings({ username, onUpdated }) {
         <div className="stats-field">
           <label htmlFor="stats-new-password">New password <span>(optional)</span></label>
           <input
-            className="sp-input"
+            className="text-input"
             id="stats-new-password"
             type="password"
             value={form.newPassword}
@@ -135,7 +134,7 @@ function AccountSettings({ username, onUpdated }) {
             onChange={(event) => setForm({ ...form, newPassword: event.target.value })}
           />
         </div>
-        <button className="brass-button stats-save-button" type="submit" disabled={saving}>
+        <button className="button-primary stats-save-button" type="submit" disabled={saving}>
           {saving ? 'Saving...' : 'Save account changes'}
         </button>
         {message && (
@@ -163,7 +162,7 @@ function SubmissionHistory({ submissions, loading, error, isAdmin }) {
       ) : submissions.length === 0 ? (
         <div className="stats-empty">
           <p>{isAdmin ? 'Admin accounts do not enter monthly battles.' : 'You haven’t submitted any songs yet.'}</p>
-          {!isAdmin && <Link className="brass-button" to="/submit">Submit a song</Link>}
+          {!isAdmin && <Link className="button-primary" to="/submit">Submit a song</Link>}
         </div>
       ) : (
         <div className="submission-history-list">
@@ -321,7 +320,7 @@ export default function StatsPage({ authenticated, isAdmin }) {
         <section className="stats-signin">
           <h2>Keep track of your own stats</h2>
           <p>Log in to see your submitted songs and manage your username or password.</p>
-          <Link className="brass-button" to="/login?redirect=%2Fstats">Log in</Link>
+          <Link className="button-primary" to="/login?redirect=%2Fstats">Log in</Link>
         </section>
       )}
     </main>

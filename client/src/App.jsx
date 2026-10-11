@@ -74,7 +74,10 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
         </main>
       ) : (
         <Routes>
-          <Route path="/" element={<HomePage authenticated={authStatus === 'authenticated'} />} />
+          <Route
+            path="/"
+            element={<HomePage authenticated={authStatus === 'authenticated'} isAdmin={isAdmin} />}
+          />
           <Route path="/login" element={<AuthPage key="login" mode="login" onAuthSuccess={handleAuthSuccess} />} />
           <Route path="/signup" element={<AuthPage key="signup" mode="signup" onAuthSuccess={handleAuthSuccess} />} />
           <Route
@@ -116,13 +119,13 @@ function CustomBattlePage() {
         Set up a quick music battle with your friends. Custom battles are coming soon.
       </p>
       <div className="info-panel">
-        <span className="info-panel-mark" aria-hidden="true">✦</span>
+        <span className="info-panel-mark" aria-hidden="true">01</span>
         <div>
           <h2>Coming soon</h2>
           <p>For now, join the monthly battle and see who takes the crown.</p>
         </div>
       </div>
-      <Link className="brass-button" to="/battle">Go to Monthly Battle</Link>
+      <Link className="button-primary" to="/battle">Go to Monthly Battle</Link>
     </main>
   );
 }

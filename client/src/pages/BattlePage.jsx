@@ -106,7 +106,7 @@ const BattlePage = ({ isAdmin }) => {
       <main className="battle-state" role="alert">
         <h1>We couldn’t load the battle</h1>
         <p>{error}</p>
-        <button className="brass-button" type="button" onClick={loadBattle}>Try again</button>
+        <button className="button-primary" type="button" onClick={loadBattle}>Try again</button>
       </main>
     );
   }
@@ -130,11 +130,11 @@ const BattlePage = ({ isAdmin }) => {
           ) : battle.hasSubmitted ? (
             <p className="battle-notice">Your three songs are in. Check back after submissions close.</p>
           ) : (
-            <Link className="brass-button" to="/submit">Submit your three songs</Link>
+            <Link className="button-primary" to="/submit">Submit your three songs</Link>
           )}
         </section>
         <aside className="battle-side-note">
-          <span className="battle-side-star" aria-hidden="true">✦</span>
+          <span className="battle-format-tag">MONTHLY FORMAT</span>
           <h2>Then the bracket begins</h2>
           <p>Rate six songs in each duel. Your scores help decide who moves on.</p>
           <p>Star song picks stay hidden until the tournament winner is decided.</p>
@@ -163,7 +163,7 @@ const BattlePage = ({ isAdmin }) => {
             ? 'The bracket needs at least two players with three songs submitted.'
             : 'There were no complete three-song entries for this month’s battle.'}
         </p>
-        {!isAdmin && waitingForEntrants && <Link className="brass-button" to="/submit">Submit your three songs</Link>}
+        {!isAdmin && waitingForEntrants && <Link className="button-primary" to="/submit">Submit your three songs</Link>}
       </main>
     );
   }
@@ -188,7 +188,7 @@ const BattlePage = ({ isAdmin }) => {
       {error && <div className="battle-error" role="alert">{error}</div>}
       {battle.champion && (
         <section className="champion-banner" aria-label="Tournament winner">
-          <span className="champion-mark" aria-hidden="true">♛</span>
+          <span className="champion-mark">CHAMPION</span>
           <div>
             <p className="eyebrow">THIS MONTH’S WINNER</p>
             <h2>{battle.champion.username}</h2>
@@ -291,7 +291,7 @@ const MatchCard = ({ battle, match, isAdmin, ratings, busy, onRate, onVote, onAd
                   </label>
                 );
               }))}
-              <button className="brass-button vote-button" type="submit" disabled={busy}>
+              <button className="button-primary vote-button" type="submit" disabled={busy}>
                 {busy ? 'Saving ratings...' : 'Submit ratings'}
               </button>
             </form>

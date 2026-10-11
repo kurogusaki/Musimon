@@ -99,7 +99,7 @@ const SubmissionPage = () => {
                       updatedSongs[index] = event.target.value;
                       setSongs(updatedSongs);
                     }}
-                    className="sp-input"
+                    className="text-input"
                     placeholder="https://open.spotify.com/track/..."
                     required
                   />
@@ -116,7 +116,7 @@ const SubmissionPage = () => {
                 </button>
               </div>
             ))}
-            <button type="submit" className="brass-button submit-song-button" disabled={submitLoading}>
+            <button type="submit" className="button-primary submit-song-button" disabled={submitLoading}>
               {submitLoading ? 'Saving your songs...' : submission ? 'Save changes' : 'Submit 3 songs'}
             </button>
             <p className="star-points-note">

@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import './HomePage.css';
 
-const HomePage = ({ authenticated }) => (
+const HomePage = ({ authenticated, isAdmin }) => (
   <main className="home-page">
     <section className="home-hero">
       <div className="hero-copy">
@@ -12,19 +12,26 @@ const HomePage = ({ authenticated }) => (
           Submit three songs each month, choose one as your Star song, and earn 3× points on that pick.
         </p>
         <div className="hero-actions">
-          <Link className="brass-button" to={authenticated ? '/submit' : '/signup'}>
-            {authenticated ? 'Submit a song' : 'Sign up'}
+          <Link className="button-primary" to={authenticated ? (isAdmin ? '/battle' : '/submit') : '/signup'}>
+            {authenticated ? (isAdmin ? 'Monthly Battle' : 'Submit a song') : 'Sign up'}
           </Link>
           {!authenticated && <Link className="secondary-button" to="/login">Log in</Link>}
         </div>
       </div>
-      <div className="hero-record" aria-hidden="true">
-        <div className="record-grooves">
-          <div className="record-label">M</div>
+      <div className="hero-stats" aria-label="Monthly battle format: three songs, one Star song, three times the points">
+        <div className="hero-stat">
+          <span className="hero-stat-value">03</span>
+          <span className="hero-stat-label">Songs</span>
+        </div>
+        <div className="hero-stat">
+          <span className="hero-stat-value">01</span>
+          <span className="hero-stat-label">Star song</span>
+        </div>
+        <div className="hero-stat">
+          <span className="hero-stat-value">3×</span>
+          <span className="hero-stat-label">Points for your Star song</span>
         </div>
       </div>
-      <span className="hero-rivet hero-rivet-one" aria-hidden="true" />
-      <span className="hero-rivet hero-rivet-two" aria-hidden="true" />
     </section>
 
     <section className="how-it-works" aria-labelledby="how-heading">
@@ -53,8 +60,8 @@ const HomePage = ({ authenticated }) => (
 
     <footer className="home-footer">
       <span>Made for the songs you can’t stop sharing.</span>
-      <Link to={authenticated ? '/submit' : '/signup'}>
-        {authenticated ? 'Add your song' : 'Join Musimon'}
+      <Link to={authenticated ? (isAdmin ? '/battle' : '/submit') : '/signup'}>
+        {authenticated ? (isAdmin ? 'Monthly Battle' : 'Add your song') : 'Join Musimon'}
       </Link>
     </footer>
   </main>

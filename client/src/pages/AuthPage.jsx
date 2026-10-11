@@ -66,7 +66,7 @@ const AuthPage = ({ mode, onAuthSuccess }) => {
                 name="username"
                 value={formData.username}
                 onChange={handleChange}
-                className="sp-input"
+                className="text-input"
                 placeholder="Choose a username"
                 autoComplete="username"
                 required
@@ -83,7 +83,7 @@ const AuthPage = ({ mode, onAuthSuccess }) => {
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
-                className="sp-input"
+                className="text-input"
                 placeholder="you@example.com"
                 autoComplete="email"
                 required
@@ -98,7 +98,7 @@ const AuthPage = ({ mode, onAuthSuccess }) => {
                 name="username"
                 value={formData.username}
                 onChange={handleChange}
-                className="sp-input"
+                className="text-input"
                 placeholder="Your username"
                 autoComplete="username"
                 required
@@ -114,7 +114,7 @@ const AuthPage = ({ mode, onAuthSuccess }) => {
               name="password"
               value={formData.password}
               onChange={handleChange}
-              className="sp-input"
+              className="text-input"
               placeholder="At least 6 characters"
               autoComplete={isSignup ? 'new-password' : 'current-password'}
               minLength={isSignup ? 6 : undefined}
@@ -122,7 +122,7 @@ const AuthPage = ({ mode, onAuthSuccess }) => {
             />
           </div>
 
-          <button type="submit" className="brass-button auth-submit" disabled={loading}>
+          <button type="submit" className="button-primary auth-submit" disabled={loading}>
             {loading ? 'Please wait...' : isSignup ? 'Create account' : 'Log in'}
           </button>
         </form>

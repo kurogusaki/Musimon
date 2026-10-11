@@ -5,6 +5,7 @@ import AuthPage from './pages/AuthPage';
 import BattlePage from './pages/BattlePage';
 import HomePage from './pages/HomePage';
 import SubmissionPage from './pages/SubmissionPage';
+import StatsPage from './pages/StatsPage';
 import './styles/theme.css';
 import './App.css';
 
@@ -38,24 +39,6 @@ function Navigation({ authStatus, onLogout }) {
         )}
       </div>
     </header>
-  );
-}
-
-function InfoPage({ title, description, action, to }) {
-  return (
-    <main className="wide-page info-page">
-      <p className="eyebrow">MUSIMON COMMUNITY</p>
-      <h1>{title}</h1>
-      <p className="page-lead">{description}</p>
-      <div className="info-panel">
-        <span className="info-panel-mark" aria-hidden="true">✦</span>
-        <div>
-          <h2>Coming soon</h2>
-          <p>We’re getting this part of the music battle ready. Check back soon.</p>
-        </div>
-      </div>
-      <Link className="brass-button" to={to}>{action}</Link>
-    </main>
   );
 }
 
@@ -111,14 +94,7 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
           />
           <Route
             path="/stats"
-            element={
-              <InfoPage
-                title="Your stats"
-                description="Keep track of your song picks, monthly wins, and moments from past battles."
-                action={authStatus === 'authenticated' ? 'Submit a song' : 'Sign up to get started'}
-                to={authStatus === 'authenticated' ? '/submit' : '/signup'}
-              />
-            }
+            element={<StatsPage authenticated={authStatus === 'authenticated'} />}
           />
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

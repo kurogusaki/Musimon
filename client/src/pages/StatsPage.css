@@ -1,0 +1,333 @@
+.stats-page {
+  min-height: calc(100vh - 82px);
+  padding-bottom: clamp(56px, 8vw, 112px);
+}
+
+.stats-hero {
+  padding: clamp(54px, 8vw, 112px) clamp(24px, 9vw, 132px) clamp(48px, 6vw, 84px);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.24);
+  background:
+    radial-gradient(ellipse at 80% 20%, rgba(184, 115, 51, 0.19), transparent 48%),
+    linear-gradient(105deg, rgba(61, 43, 31, 0.72), rgba(26, 26, 26, 0.18));
+}
+
+.stats-hero h1 {
+  margin: 0;
+  color: var(--color-parchment);
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+}
+
+.stats-hero > p:last-child {
+  max-width: 740px;
+  margin: 22px 0 0;
+  color: var(--color-parchment-muted);
+  font-size: clamp(1.08rem, 2vw, 1.35rem);
+  line-height: 1.6;
+}
+
+.stats-leaderboard,
+.stats-personal {
+  width: min(100%, 1360px);
+  margin: 0 auto;
+  padding: clamp(42px, 6vw, 80px) clamp(24px, 7vw, 96px);
+}
+
+.stats-section-heading {
+  margin-bottom: 30px;
+}
+
+.stats-section-heading .eyebrow {
+  margin-bottom: 10px;
+}
+
+.stats-section-heading h2,
+.stats-signin h2 {
+  margin: 0;
+  color: var(--color-parchment);
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 500;
+}
+
+.stats-section-heading > p:last-child,
+.stats-signin > p {
+  margin: 10px 0 0;
+  color: var(--color-parchment-muted);
+  line-height: 1.6;
+}
+
+.stats-podium {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: end;
+  gap: 18px;
+  margin: 0;
+  padding: 20px 0 0;
+  list-style: none;
+}
+
+.podium-place {
+  display: flex;
+  min-height: 218px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  border: 1px solid rgba(212, 175, 55, 0.43);
+  background:
+    linear-gradient(150deg, rgba(61, 43, 31, 0.93), rgba(43, 43, 43, 0.92)),
+    var(--color-leather-brown);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.22), 4px 5px 0 rgba(0, 0, 0, 0.2);
+  text-align: center;
+}
+
+.podium-place-1 {
+  min-height: 260px;
+  border-color: var(--color-brass);
+  background:
+    radial-gradient(ellipse at 50% 0, rgba(212, 175, 55, 0.2), transparent 68%),
+    linear-gradient(150deg, rgba(74, 54, 30, 0.98), rgba(43, 43, 43, 0.95));
+}
+
+.podium-rank {
+  color: var(--color-brass);
+  font-family: var(--font-heading);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.podium-medal {
+  margin-top: 12px;
+  color: var(--color-brass);
+  font-size: 2rem;
+}
+
+.podium-place h3 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  margin: 10px 0 6px;
+  color: var(--color-parchment);
+  font-family: var(--font-heading);
+  font-size: clamp(1.1rem, 2.3vw, 1.7rem);
+}
+
+.podium-place p {
+  margin: 0;
+  color: var(--color-parchment-muted);
+}
+
+.podium-place p strong {
+  color: var(--color-brass);
+  font-size: 1.35rem;
+}
+
+.stats-rankings {
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stats-rankings li {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 18px;
+  border-bottom: 1px solid var(--color-iron-line);
+  color: var(--color-parchment-muted);
+}
+
+.ranking-position {
+  color: var(--color-brass);
+  font-family: var(--font-heading);
+}
+
+.ranking-name {
+  color: var(--color-parchment);
+  overflow-wrap: anywhere;
+}
+
+.leaderboard-note {
+  margin: 26px 0 0;
+  padding: 20px 24px;
+  border-left: 3px solid var(--color-copper);
+  color: var(--color-parchment-muted);
+  background: rgba(61, 43, 31, 0.48);
+  line-height: 1.65;
+}
+
+.stats-personal {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(36px, 6vw, 84px);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+}
+
+.stats-personal > section {
+  min-width: 0;
+}
+
+.stats-account-form {
+  display: grid;
+  gap: 20px;
+}
+
+.stats-field {
+  display: grid;
+  gap: 8px;
+}
+
+.stats-field label {
+  color: var(--color-parchment);
+  font-weight: 700;
+}
+
+.stats-field label span {
+  color: var(--color-parchment-muted);
+  font-weight: 400;
+}
+
+.stats-save-button {
+  width: fit-content;
+  min-height: 48px;
+  padding-inline: 20px;
+}
+
+.stats-form-message,
+.stats-message {
+  color: var(--color-parchment-muted);
+  line-height: 1.6;
+}
+
+.stats-form-message {
+  margin: 0;
+}
+
+.stats-form-message.error,
+.stats-error {
+  color: var(--color-error);
+}
+
+.stats-form-message.success {
+  color: #b9d7ad;
+}
+
+.submission-history-list {
+  display: grid;
+  gap: 18px;
+}
+
+.submission-history-item {
+  padding: 20px 22px;
+  border: 1px solid var(--color-iron-line);
+  border-left: 3px solid var(--color-copper);
+  background: rgba(61, 43, 31, 0.4);
+}
+
+.submission-history-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+
+.submission-history-heading h3 {
+  margin: 0;
+  color: var(--color-brass);
+  font-family: var(--font-heading);
+  font-size: 1.18rem;
+}
+
+.submission-history-heading time {
+  color: var(--color-parchment-muted);
+  font-size: 0.9rem;
+}
+
+.submission-history-item ol {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.submission-history-item li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 16px;
+  color: var(--color-parchment);
+}
+
+.submission-history-item a,
+.stats-signin a {
+  color: var(--color-brass);
+}
+
+.stats-empty {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+  color: var(--color-parchment-muted);
+}
+
+.stats-empty p {
+  margin: 0;
+}
+
+.stats-empty .brass-button {
+  min-height: 46px;
+  padding-inline: 18px;
+}
+
+.stats-signin {
+  padding: 44px clamp(24px, 9vw, 132px);
+  border-top: 1px solid rgba(212, 175, 55, 0.25);
+  background: linear-gradient(100deg, rgba(61, 43, 31, 0.58), transparent);
+}
+
+.stats-signin .brass-button {
+  margin-top: 22px;
+}
+
+.stats-personal-loading {
+  padding-inline: clamp(24px, 7vw, 96px);
+}
+
+@media (max-width: 820px) {
+  .stats-personal {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .stats-podium {
+    grid-template-columns: 1fr;
+    align-items: stretch;
+  }
+
+  .podium-place,
+  .podium-place-1 {
+    min-height: 0;
+    padding: 20px;
+  }
+
+  .podium-place-1 {
+    order: -1;
+  }
+
+  .stats-rankings li {
+    grid-template-columns: 34px 1fr auto;
+    gap: 10px;
+    padding-inline: 10px;
+  }
+
+  .stats-save-button {
+    width: 100%;
+  }
+}

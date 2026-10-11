@@ -18,6 +18,9 @@ export const getCurrentUser = () => API.get('/auth/me');
 export const getCurrentBattle = () => API.get('/battles/current');
 export const submitBattleVote = (matchId, ratings) => API.post(`/battles/${matchId}/votes`, { ratings });
 export const chooseBattleWinner = (matchId, winnerId) => API.put(`/battles/${matchId}/winner`, { winnerId });
+export const getLeaderboard = () => API.get('/stats/leaderboard');
+export const getMyStats = () => API.get('/stats/me');
+export const updateAccount = (changes) => API.put('/stats/account', changes);
 export const logout = () => {
   localStorage.removeItem('token');
 };

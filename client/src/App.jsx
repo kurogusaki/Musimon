@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Link, Navigate, NavLink, Route, Routes, useLoc
 import { getCurrentUser, logout } from './api/auth';
 import AuthPage from './pages/AuthPage';
 import BattlePage from './pages/BattlePage';
+import CustomBattlePage from './pages/CustomBattlePage';
 import HomePage from './pages/HomePage';
 import SubmissionPage from './pages/SubmissionPage';
 import StatsPage from './pages/StatsPage';
@@ -13,7 +14,7 @@ function Navigation({ authStatus, isAdmin, onLogout }) {
   return (
     <header className="site-header">
       <Link className="site-brand" to="/" aria-label="Musimon home">
-        <span className="brand-mark" aria-hidden="true">M</span>
+        <img className="brand-mark" src="/musimon-icon.svg" alt="" />
         <span>Musimon</span>
       </Link>
 
@@ -98,7 +99,14 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
                 : <Navigate to="/login?redirect=%2Fbattle" replace />
             }
           />
-          <Route path="/custom-battle" element={<CustomBattlePage />} />
+          <Route
+            path="/custom-battle"
+            element={
+              authStatus === 'authenticated'
+                ? <CustomBattlePage />
+                : <Navigate to="/login?redirect=%2Fcustom-battle" replace />
+            }
+          />
           <Route
             path="/stats"
             element={<StatsPage authenticated={authStatus === 'authenticated'} isAdmin={isAdmin} />}
@@ -107,26 +115,6 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
         </Routes>
       )}
     </div>
-  );
-}
-
-function CustomBattlePage() {
-  return (
-    <main className="wide-page info-page">
-      <p className="eyebrow">PLAY YOUR WAY</p>
-      <h1>Custom Battle</h1>
-      <p className="page-lead">
-        Set up a quick music battle with your friends. Custom battles are coming soon.
-      </p>
-      <div className="info-panel">
-        <span className="info-panel-mark" aria-hidden="true">01</span>
-        <div>
-          <h2>Coming soon</h2>
-          <p>For now, join the monthly battle and see who takes the crown.</p>
-        </div>
-      </div>
-      <Link className="button-primary" to="/battle">Go to Monthly Battle</Link>
-    </main>
   );
 }
 

@@ -118,16 +118,6 @@
   animation: record-turn-reverse 32s linear infinite;
 }
 
-.record-caption {
-  position: absolute;
-  right: 0;
-  bottom: 2%;
-  color: var(--color-parchment-muted);
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
-}
-
 .hero-rivet {
   position: absolute;
   width: 10px;
@@ -248,11 +238,6 @@
 
   .record-grooves {
     width: min(68vw, 330px);
-  }
-
-  .record-caption {
-    right: 0;
-    bottom: -15px;
   }
 
   .steps-grid {

@@ -19,5 +19,5 @@ export const logout = () => {
   localStorage.removeItem('token');
 };
 
-export const submitSong = (songUrl) => API.post('/songs/submit', { songUrl });
+export const submitSongs = (songs, starSongIndex) => API.post('/songs/submit', { songs, starSongIndex });
 export const getMySubmission = () => API.get('/songs/my-submission');

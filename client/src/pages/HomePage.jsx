@@ -9,7 +9,7 @@ const HomePage = ({ authenticated }) => (
         <p className="eyebrow">A MONTHLY MUSIC BATTLE FOR FRIENDS</p>
         <h1>One song can change the whole night.</h1>
         <p className="hero-lead">
-          Pick a track, share it with your friends, and see whose song wins this month.
+          Submit three songs each month, choose one as your Star song, and earn 3× points on that pick.
         </p>
         <div className="hero-actions">
           <Link className="brass-button" to={authenticated ? '/submit' : '/signup'}>
@@ -22,7 +22,6 @@ const HomePage = ({ authenticated }) => (
         <div className="record-grooves">
           <div className="record-label">M</div>
         </div>
-        <span className="record-caption">SIDE A — YOUR NEXT FAVORITE</span>
       </div>
       <span className="hero-rivet hero-rivet-one" aria-hidden="true" />
       <span className="hero-rivet hero-rivet-two" aria-hidden="true" />
@@ -30,24 +29,24 @@ const HomePage = ({ authenticated }) => (
 
     <section className="how-it-works" aria-labelledby="how-heading">
       <div className="section-heading">
-        <p className="eyebrow">THREE SIMPLE STEPS</p>
-        <h2 id="how-heading">Good music. Good friends. A little friendly competition.</h2>
+        <p className="eyebrow">YOUR MONTHLY PICKS</p>
+        <h2 id="how-heading">Three songs. One Star song.</h2>
       </div>
       <div className="steps-grid">
         <article className="step-item">
-          <span className="step-number">01</span>
-          <h3>Pick your song</h3>
-          <p>Choose the track you want to represent you this month.</p>
+          <span className="step-number">3 SONGS</span>
+          <h3>Share your rotation</h3>
+          <p>Submit three song links for the monthly battle.</p>
         </article>
         <article className="step-item">
-          <span className="step-number">02</span>
-          <h3>Share the battle</h3>
-          <p>Send your pick to your friends and listen to everyone’s choices.</p>
+          <span className="step-number">1 STAR</span>
+          <h3>Choose your favorite</h3>
+          <p>Mark one of your three songs as your Star song.</p>
         </article>
         <article className="step-item">
-          <span className="step-number">03</span>
-          <h3>See who wins</h3>
-          <p>Keep up with the results and celebrate the month’s favorite song.</p>
+          <span className="step-number">3× POINTS</span>
+          <h3>Back your Star song</h3>
+          <p>Your Star song is worth three times the points.</p>
         </article>
       </div>
     </section>

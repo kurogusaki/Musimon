@@ -24,7 +24,7 @@ const AuthPage = ({ mode, onAuthSuccess }) => {
         ? await signup(formData)
         : await login({ username: formData.username, password: formData.password });
       localStorage.setItem('token', data.token);
-      onAuthSuccess();
+      onAuthSuccess(data.user);
     } catch (requestError) {
       setError(requestError.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {

@@ -14,6 +14,8 @@ A MERN stack application for monthly music battles between friends.
 ## Architecture Notes
 - `server/`: Express API, Mongoose Models, JWT Auth Middleware
 - `client/`: React components, state management, API services
+- Monthly submissions close after day 7; tournament brackets are created from complete three-song submissions.
+- Set `ADMIN_USERNAME` and `ADMIN_PASSWORD` in `server/.env` to provision the single admin account. The password is hashed before it is stored; no admin email address is needed.
 
 ## Git Conventions
 - Feature branches: `feature/feature-name`

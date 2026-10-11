@@ -15,6 +15,9 @@ API.interceptors.request.use((req) => {
 export const signup = (formData) => API.post('/auth/signup', formData);
 export const login = (formData) => API.post('/auth/login', formData);
 export const getCurrentUser = () => API.get('/auth/me');
+export const getCurrentBattle = () => API.get('/battles/current');
+export const submitBattleVote = (matchId, ratings) => API.post(`/battles/${matchId}/votes`, { ratings });
+export const chooseBattleWinner = (matchId, winnerId) => API.put(`/battles/${matchId}/winner`, { winnerId });
 export const logout = () => {
   localStorage.removeItem('token');
 };

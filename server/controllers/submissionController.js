@@ -1,11 +1,5 @@
 const Submission = require('../models/Submission');
-
-const getCurrentMonth = () => {
-  const date = new Date();
-  const monthNames = ['January', 'February', 'March', 'April', 'May', 'June',
-    'July', 'August', 'September', 'October', 'November', 'December'];
-  return `${monthNames[date.getMonth()]} ${date.getFullYear()}`;
-};
+const { getCurrentMonth, getSubmissionWindow } = require('../utils/tournament');
 
 const isHttpUrl = (value) => {
   try {
@@ -17,6 +11,17 @@ const isHttpUrl = (value) => {
 };
 
 exports.submitSong = async (req, res) => {
+  const submissionWindow = getSubmissionWindow();
+  if (!submissionWindow.isOpen) {
+    return res.status(403).json({
+      message: `Song submissions are closed. The next window opens ${new Date(
+        submissionWindow.startsAt.getFullYear(),
+        submissionWindow.startsAt.getMonth() + 1,
+        1
+      ).toLocaleDateString()}.`,
+    });
+  }
+
   const { songs, starSongIndex } = req.body;
   if (
     !Array.isArray(songs)

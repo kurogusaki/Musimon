@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { BrowserRouter as Router, Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { getCurrentUser, logout } from './api/auth';
 import AuthPage from './pages/AuthPage';
+import BattlePage from './pages/BattlePage';
 import HomePage from './pages/HomePage';
 import SubmissionPage from './pages/SubmissionPage';
 import './styles/theme.css';
@@ -58,7 +59,7 @@ function InfoPage({ title, description, action, to }) {
   );
 }
 
-function AppRoutes({ authStatus, onAuthSuccess, onLogout }) {
+function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -68,8 +69,8 @@ function AppRoutes({ authStatus, onAuthSuccess, onLogout }) {
     navigate('/', { replace: true });
   };
 
-  const handleAuthSuccess = () => {
-    onAuthSuccess();
+  const handleAuthSuccess = (user) => {
+    onAuthSuccess(user);
     const requestedDestination = new URLSearchParams(location.search).get('redirect');
     const destination = requestedDestination?.startsWith('/') && !requestedDestination.startsWith('//')
       ? requestedDestination
@@ -103,12 +104,9 @@ function AppRoutes({ authStatus, onAuthSuccess, onLogout }) {
           <Route
             path="/battle"
             element={
-              <InfoPage
-                title="Battles"
-                description="See what your friends are listening to and find out which song comes out on top."
-                action="Submit a song"
-                to={authStatus === 'authenticated' ? '/submit' : '/login?redirect=%2Fsubmit'}
-              />
+              authStatus === 'authenticated'
+                ? <BattlePage isAdmin={isAdmin} />
+                : <Navigate to="/login?redirect=%2Fbattle" replace />
             }
           />
           <Route
@@ -133,6 +131,7 @@ function App() {
   const [authStatus, setAuthStatus] = useState(
     () => (localStorage.getItem('token') ? 'checking' : 'unauthenticated')
   );
+  const [isAdmin, setIsAdmin] = useState(false);
 
   useEffect(() => {
     if (!localStorage.getItem('token')) {
@@ -141,14 +140,18 @@ function App() {
 
     let isMounted = true;
     getCurrentUser()
-      .then(() => {
-        if (isMounted) setAuthStatus('authenticated');
+      .then(({ data }) => {
+        if (isMounted) {
+          setIsAdmin(Boolean(data.user?.isAdmin));
+          setAuthStatus('authenticated');
+        }
       })
       .catch((error) => {
         if (!isMounted) return;
 
         if (error.response?.status === 401) {
           localStorage.removeItem('token');
+          setIsAdmin(false);
           setAuthStatus('unauthenticated');
           return;
         }
@@ -166,8 +169,15 @@ function App() {
     <Router>
       <AppRoutes
         authStatus={authStatus}
-        onAuthSuccess={() => setAuthStatus('authenticated')}
-        onLogout={() => setAuthStatus('unauthenticated')}
+        isAdmin={isAdmin}
+        onAuthSuccess={(user) => {
+          setIsAdmin(Boolean(user?.isAdmin));
+          setAuthStatus('authenticated');
+        }}
+        onLogout={() => {
+          setIsAdmin(false);
+          setAuthStatus('unauthenticated');
+        }}
       />
     </Router>
   );

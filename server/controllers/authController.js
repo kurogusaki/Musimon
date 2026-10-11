@@ -6,12 +6,14 @@ const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 exports.getCurrentUser = async (req, res) => {
   try {
-    const user = await User.findById(req.user.userId).select('username');
+    const user = await User.findById(req.user.userId).select('username role');
     if (!user) {
       return res.status(401).json({ message: 'User account no longer exists' });
     }
 
-    res.status(200).json({ user: { id: user._id, username: user.username } });
+    res.status(200).json({
+      user: { id: user._id, username: user.username, isAdmin: user.role === 'admin' },
+    });
   } catch (error) {
     console.error('CURRENT USER LOOKUP FAILED:', error);
     res.status(500).json({ message: 'Unable to validate session' });
@@ -56,7 +58,7 @@ exports.signup = async (req, res) => {
 
     res.status(201).json({
       token,
-      user: { id: savedUser._id, username: savedUser.username }
+      user: { id: savedUser._id, username: savedUser.username, isAdmin: false }
     });
   } catch (error) {
     if (error.code === 11000) {
@@ -81,16 +83,16 @@ exports.login = async (req, res) => {
     const user = await User.findOne({
       username: { $regex: `^${escapeRegex(username)}$`, $options: 'i' },
     });
-    if (!user) return res.status(400).json({ message: 'Invalid email or password' });
+    if (!user) return res.status(400).json({ message: 'Invalid username or password' });
 
     const isMatch = await bcrypt.compare(password, user.password);
-    if (!isMatch) return res.status(400).json({ message: 'Invalid email or password' });
+    if (!isMatch) return res.status(400).json({ message: 'Invalid username or password' });
 
     const token = jwt.sign({ userId: user._id }, process.env.JWT_SECRET, { expiresIn: '30d' });
 
     res.status(200).json({
       token,
-      user: { id: user._id, username: user.username }
+      user: { id: user._id, username: user.username, isAdmin: user.role === 'admin' }
     });
   } catch (error) {
     console.error('LOGIN CRASH:', error);

@@ -14,12 +14,17 @@ const userSchema = new mongoose.Schema({
     unique: true,
     lowercase: true,
     trim: true,
-    match: [/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/, 'Please fill a valid email address'],
+    match: [/^[^\s@]+@[^\s@]+\.[a-zA-Z]{2,}$/, 'Please fill a valid email address'],
   },
   password: {
     type: String,
     required: [true, 'Password is required'],
     minlength: 6,
+  },
+  role: {
+    type: String,
+    enum: ['user', 'admin'],
+    default: 'user',
   },
   totalPoints: {
     type: Number,
@@ -30,5 +35,10 @@ const userSchema = new mongoose.Schema({
     default: 0,
   },
 }, { timestamps: true });
+
+userSchema.index(
+  { role: 1 },
+  { unique: true, partialFilterExpression: { role: 'admin' } }
+);
 
 module.exports = mongoose.model('User', userSchema);

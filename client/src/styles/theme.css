@@ -6,6 +6,9 @@
   --color-parchment: #f5e6be;
   --color-patina-green: #4d7c71;
   --color-deep-shadow: #1a1a1a;
+  --color-error: #ff9a86;
+  --color-iron-line: rgba(245, 230, 190, 0.16);
+  --color-parchment-muted: #c9b995;
 
   --font-heading: 'Cinzel', 'Playfair Display', serif;
   --font-body: 'Georgia', 'Times New Roman', serif;
@@ -36,6 +39,5 @@ body {
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--color-brass);
-  text-transform: uppercase;
-  letter-spacing: 2px;
+  letter-spacing: 0.03em;
 }

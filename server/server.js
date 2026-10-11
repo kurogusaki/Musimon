@@ -15,6 +15,7 @@ app.use(express.json());
 
 // Routes
 app.use('/api/auth', require('./routes/authRoutes'));
+app.use('/api/songs', require('./routes/submissionRoutes'));
 
 // Basic Route
 app.get('/', (req, res) => {

@@ -2,6 +2,8 @@ const User = require('../models/User');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
+const escapeRegex = (value) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 exports.getCurrentUser = async (req, res) => {
   try {
     const user = await User.findById(req.user.userId).select('username');
@@ -18,10 +20,25 @@ exports.getCurrentUser = async (req, res) => {
 
 exports.signup = async (req, res) => {
   try {
-    const { username, email, password } = req.body;
-    const existingUser = await User.findOne({ $or: [{ email }, { username }] });
+    const { username: rawUsername, email, password } = req.body;
+    if (
+      typeof rawUsername !== 'string'
+      || !rawUsername.trim()
+      || typeof email !== 'string'
+      || typeof password !== 'string'
+    ) {
+      return res.status(400).json({ message: 'Username, email, and password are required' });
+    }
+
+    const username = rawUsername.trim().toLowerCase();
+    const existingUser = await User.findOne({
+      $or: [
+        { email },
+        { username: { $regex: `^${escapeRegex(username)}$`, $options: 'i' } },
+      ],
+    });
     if (existingUser) {
-      return res.status(400).json({ message: 'Username or Email already exists' });
+      return res.status(409).json({ message: 'Username or email already exists' });
     }
 
     const salt = await bcrypt.genSalt(10);
@@ -42,6 +59,10 @@ exports.signup = async (req, res) => {
       user: { id: savedUser._id, username: savedUser.username }
     });
   } catch (error) {
+    if (error.code === 11000) {
+      return res.status(409).json({ message: 'Username or email already exists' });
+    }
+
     console.error('!!! SIGNUP CRASH !!!');
     console.error('Error:', error);
     res.status(500).json({ message: 'Server error during signup', error: error.message });
@@ -50,8 +71,16 @@ exports.signup = async (req, res) => {
 
 exports.login = async (req, res) => {
   try {
-    const { email, password } = req.body;
-    const user = await User.findOne({ email });
+    const { password } = req.body;
+    const { username: rawUsername } = req.body;
+    if (typeof rawUsername !== 'string' || !rawUsername.trim() || typeof password !== 'string') {
+      return res.status(400).json({ message: 'Username and password are required' });
+    }
+
+    const username = rawUsername.trim();
+    const user = await User.findOne({
+      username: { $regex: `^${escapeRegex(username)}$`, $options: 'i' },
+    });
     if (!user) return res.status(400).json({ message: 'Invalid email or password' });
 
     const isMatch = await bcrypt.compare(password, user.password);

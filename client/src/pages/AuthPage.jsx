@@ -1,128 +1,140 @@
 import React, { useState } from 'react';
-import { signup, login } from '../api/auth';
+import { Link, useLocation } from 'react-router-dom';
+import { login, signup } from '../api/auth';
 import './AuthPage.css';
 
-const AuthPage = ({ mode, setMode, onAuthSuccess }) => {
-  const [formData, setFormData] = useState({
-    username: '',
-    email: '',
-    password: '',
-  });
+const AuthPage = ({ mode, onAuthSuccess }) => {
+  const location = useLocation();
+  const isSignup = mode === 'signup';
+  const [formData, setFormData] = useState({ username: '', email: '', password: '' });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
 
-  const handleChange = (e) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
+  const handleChange = (event) => {
+    setFormData({ ...formData, [event.target.name]: event.target.value });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
     setError('');
     setLoading(true);
 
     try {
-      if (mode === 'signup') {
-        const { data } = await signup(formData);
-        localStorage.setItem('token', data.token);
-        onAuthSuccess();
-      } else {
-        const { data } = await login({ email: formData.email, password: formData.password });
-        localStorage.setItem('token', data.token);
-        onAuthSuccess();
-      }
-    } catch (err) {
-      setError(err.response?.data?.message || 'An error occurred. Please try again.');
+      const { data } = isSignup
+        ? await signup(formData)
+        : await login({ username: formData.username, password: formData.password });
+      localStorage.setItem('token', data.token);
+      onAuthSuccess();
+    } catch (requestError) {
+      setError(requestError.response?.data?.message || 'Something went wrong. Please try again.');
     } finally {
       setLoading(false);
     }
   };
 
+  const switchPath = isSignup ? '/login' : '/signup';
+
   return (
-    <div className="auth-container">
-      <div className="auth-card">
-        <div className="card-rivets">
-          <span className="rivet tl"></span>
-          <span className="rivet tr"></span>
-          <span className="rivet bl"></span>
-          <span className="rivet br"></span>
+    <main className="auth-page">
+      <section className="auth-intro">
+        <p className="eyebrow">MUSIMON MUSIC BATTLES</p>
+        <h1>{isSignup ? 'Bring your favorite songs to the table.' : 'Good to have you back.'}</h1>
+        <p>
+          {isSignup
+            ? 'Create an account, pick a song, and find out what your friends are listening to.'
+            : 'Log in to add your song and keep up with this month’s battle.'}
+        </p>
+        <Link className="auth-back-link" to="/">← Back to home</Link>
+      </section>
+
+      <section className="auth-form-area" aria-labelledby="auth-heading">
+        <div className="auth-form-heading">
+          <p className="eyebrow">YOUR MUSIC, YOUR CREW</p>
+          <h2 id="auth-heading">{isSignup ? 'Sign up' : 'Log in'}</h2>
+          <p>{isSignup ? 'It only takes a minute to get started.' : 'Welcome back to Musimon.'}</p>
         </div>
 
-        <h2>{mode === 'login' ? 'Return to the Machine' : 'Enlist in Musimon'}</h2>
-
-        {error && <div className="auth-error" style={{color: 'var(--color-patina-green)', marginBottom: '10px', fontWeight: 'bold'}}>{error}</div>}
+        {error && <div className="auth-error" role="alert">{error}</div>}
 
         <form onSubmit={handleSubmit} className="auth-form">
-          {mode === 'signup' && (
+          {isSignup && (
             <div className="input-group">
-              <label>Desired Alias</label>
+              <label htmlFor="username">Username</label>
               <input
+                id="username"
                 type="text"
                 name="username"
                 value={formData.username}
                 onChange={handleChange}
                 className="sp-input"
-                placeholder="Enter your alias..."
+                placeholder="Choose a username"
+                autoComplete="username"
+                required
+              />
+            </div>
+          )}
+
+          {isSignup ? (
+            <div className="input-group">
+              <label htmlFor="email">Email</label>
+              <input
+                id="email"
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleChange}
+                className="sp-input"
+                placeholder="you@example.com"
+                autoComplete="email"
+                required
+              />
+            </div>
+          ) : (
+            <div className="input-group">
+              <label htmlFor="login-username">Username</label>
+              <input
+                id="login-username"
+                type="text"
+                name="username"
+                value={formData.username}
+                onChange={handleChange}
+                className="sp-input"
+                placeholder="Your username"
+                autoComplete="username"
                 required
               />
             </div>
           )}
 
           <div className="input-group">
-            <label>Electronic Mail</label>
+            <label htmlFor="password">Password</label>
             <input
-              type="email"
-              name="email"
-              value={formData.email}
-              onChange={handleChange}
-              className="sp-input"
-              placeholder="email@domain.com"
-              required
-            />
-          </div>
-
-          <div className="input-group">
-            <label>Secret Cipher (Password)</label>
-            <input
+              id="password"
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
               className="sp-input"
-              placeholder="••••••••"
+              placeholder="At least 6 characters"
+              autoComplete={isSignup ? 'new-password' : 'current-password'}
+              minLength={isSignup ? 6 : undefined}
               required
             />
           </div>
 
-          <button type="submit" className="sp-button" disabled={loading}>
-            <span className="rivet tl"></span>
-            <span className="rivet tr"></span>
-            <span className="rivet bl"></span>
-            <span className="rivet br"></span>
-            {loading ? 'Processing...' : (mode === 'login' ? 'Engage' : 'Initialize')}
+          <button type="submit" className="brass-button auth-submit" disabled={loading}>
+            {loading ? 'Please wait...' : isSignup ? 'Create account' : 'Log in'}
           </button>
         </form>
 
-        <p className="toggle-text">
-          {mode === 'login'
-            ? "New to the clash? "
-            : "Already enlisted? "}
-          <span onClick={() => setMode(mode === 'login' ? 'signup' : 'login')}>
-            {mode === 'login' ? 'Create an account' : 'Login here'}
-          </span>
+        <p className="auth-switch">
+          {isSignup ? 'Already have an account?' : 'New to Musimon?'}{' '}
+          <Link to={`${switchPath}${location.search}`}>
+            {isSignup ? 'Log in' : 'Sign up'}
+          </Link>
         </p>
-
-        {mode === 'signup' && (
-          <div className="username-note">
-            Note: Your alias may be recalibrated at a later date without losing your recorded triumphs.
-          </div>
-        )}
-      </div>
-
-      <div className="bg-gears" aria-hidden="true">
-        <div className="gear gear-large"></div>
-        <div className="gear gear-small"></div>
-      </div>
-    </div>
+      </section>
+    </main>
   );
 };
 

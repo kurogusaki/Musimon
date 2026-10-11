@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { BrowserRouter as Router, Link, Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { getCurrentUser, logout } from './api/auth';
 import AuthPage from './pages/AuthPage';
@@ -10,7 +10,7 @@ import StatsPage from './pages/StatsPage';
 import './styles/theme.css';
 import './App.css';
 
-function Navigation({ authStatus, isAdmin, onLogout }) {
+function Navigation({ authStatus, isAdmin, onLogout, isDarkMode, onThemeToggle }) {
   return (
     <header className="site-header">
       <Link className="site-brand" to="/" aria-label="Musimon home">
@@ -27,6 +27,25 @@ function Navigation({ authStatus, isAdmin, onLogout }) {
       </nav>
 
       <div className="account-navigation">
+        <button
+          className="nav-button nav-button-quiet nav-theme-toggle"
+          type="button"
+          aria-label={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+          title={`Switch to ${isDarkMode ? 'light' : 'dark'} mode`}
+          aria-pressed={isDarkMode}
+          onClick={onThemeToggle}
+        >
+          {isDarkMode ? (
+            <svg className="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" />
+            </svg>
+          ) : (
+            <svg className="theme-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M20.3 15.3A8.5 8.5 0 0 1 8.7 3.7 8.5 8.5 0 1 0 20.3 15.3Z" />
+            </svg>
+          )}
+        </button>
         {authStatus === 'authenticated' ? (
           <button className="nav-button nav-button-quiet" type="button" onClick={onLogout}>
             Log out
@@ -44,7 +63,7 @@ function Navigation({ authStatus, isAdmin, onLogout }) {
   );
 }
 
-function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
+function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout, isDarkMode, onThemeToggle }) {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -65,7 +84,13 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
 
   return (
     <div className="app-shell">
-      <Navigation authStatus={authStatus} isAdmin={isAdmin} onLogout={handleLogout} />
+      <Navigation
+        authStatus={authStatus}
+        isAdmin={isAdmin}
+        onLogout={handleLogout}
+        isDarkMode={isDarkMode}
+        onThemeToggle={onThemeToggle}
+      />
       {authStatus === 'checking' ? (
         <main className="state-page" role="status">Checking your session...</main>
       ) : authStatus === 'error' ? (
@@ -119,10 +144,18 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout }) {
 }
 
 function App() {
+  const [isDarkMode, setIsDarkMode] = useState(
+    () => localStorage.getItem('musimon-theme') === 'dark'
+  );
   const [authStatus, setAuthStatus] = useState(
     () => (localStorage.getItem('token') ? 'checking' : 'unauthenticated')
   );
   const [isAdmin, setIsAdmin] = useState(false);
+
+  useLayoutEffect(() => {
+    document.documentElement.dataset.theme = isDarkMode ? 'dark' : 'light';
+    localStorage.setItem('musimon-theme', isDarkMode ? 'dark' : 'light');
+  }, [isDarkMode]);
 
   useEffect(() => {
     if (!localStorage.getItem('token')) {
@@ -169,6 +202,8 @@ function App() {
           setIsAdmin(false);
           setAuthStatus('unauthenticated');
         }}
+        isDarkMode={isDarkMode}
+        onThemeToggle={() => setIsDarkMode((current) => !current)}
       />
     </Router>
   );

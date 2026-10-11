@@ -12,6 +12,7 @@
   justify-content: center;
   padding: clamp(var(--space-5), 9vw, var(--space-9));
   border-right: var(--divider);
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 
@@ -101,7 +102,7 @@
   place-items: center;
   border: var(--border);
   border-radius: var(--radius);
-  color: var(--color-ink);
+  color: var(--color-text);
   background: var(--color-paper);
   font-size: var(--text-2xl);
   line-height: var(--line-tight);
@@ -111,6 +112,7 @@
 
 .star-toggle:hover,
 .star-toggle.selected {
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
   transform: translate(var(--press-offset), var(--press-offset));
   box-shadow: var(--shadow-pressed);
@@ -166,12 +168,14 @@
   margin-top: var(--space-3);
   padding: var(--space-2);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-blue);
   font-weight: 700;
   line-height: var(--line-relaxed);
 }
 
 .status-message.error {
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 

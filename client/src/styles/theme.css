@@ -3,6 +3,8 @@
 
   --color-paper: #fffdf5;
   --color-ink: #000;
+  --color-text: var(--color-ink);
+  --color-accent-ink: #000;
   --color-yellow: #ffd600;
   --color-pink: #ff5c8a;
   --color-blue: #3a6bff;
@@ -54,6 +56,14 @@
   --header-height: 80px;
 }
 
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --color-paper: #151515;
+  --color-ink: #fffdf5;
+  --color-text: var(--color-ink);
+}
+
 *,
 *::before,
 *::after {
@@ -70,7 +80,7 @@ body {
   min-width: 360px;
   min-height: 100vh;
   margin: 0;
-  color: var(--color-ink);
+  color: var(--color-text);
   background: var(--color-paper);
   font-family: var(--font-body);
   font-size: var(--text-base);
@@ -95,7 +105,7 @@ input:focus-visible {
 }
 
 a {
-  color: var(--color-ink);
+  color: var(--color-text);
   text-decoration-thickness: var(--border-width);
   text-underline-offset: var(--space-1);
 }

@@ -59,10 +59,12 @@
 }
 
 .hero-stat:nth-child(1) {
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
 }
 
 .hero-stat:nth-child(2) {
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 
@@ -70,6 +72,7 @@
   grid-column: 1 / -1;
   min-height: 140px;
   border-top: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-blue);
 }
 
@@ -123,16 +126,19 @@
   display: inline-block;
   padding: var(--space-1);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
   font-size: var(--text-sm);
   font-weight: 900;
 }
 
 .step-item:nth-child(2) .step-number {
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 
 .step-item:nth-child(3) .step-number {
+  color: var(--color-accent-ink);
   background: var(--color-blue);
 }
 

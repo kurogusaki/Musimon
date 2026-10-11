@@ -12,6 +12,7 @@
   justify-content: center;
   padding: clamp(var(--space-5), 9vw, var(--space-9));
   border-right: var(--divider);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
 }
 
@@ -85,6 +86,7 @@
   margin-top: var(--space-3);
   padding: var(--space-2);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-pink);
   font-weight: 700;
 }

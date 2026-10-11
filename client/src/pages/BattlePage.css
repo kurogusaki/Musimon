@@ -49,6 +49,7 @@
   max-width: 520px;
   padding: var(--space-2);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
   font-weight: 700;
   line-height: var(--line-relaxed);
@@ -59,7 +60,7 @@
   padding: clamp(var(--space-3), 4vw, var(--space-5));
   border: var(--border);
   background: var(--color-blue);
-  color: var(--color-ink);
+  color: var(--color-accent-ink);
   box-shadow: var(--shadow-hard);
 }
 
@@ -67,7 +68,7 @@
   display: inline-block;
   padding: var(--space-1);
   border: var(--border);
-  color: var(--color-ink);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
   font-size: var(--text-sm);
   font-weight: 900;
@@ -126,13 +127,14 @@
   flex: 0 0 auto;
   padding: var(--space-1);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
   font-size: var(--text-sm);
   font-weight: 900;
 }
 
 .tournament-status.completed {
-  color: var(--color-ink);
+  color: var(--color-accent-ink);
   background: var(--color-blue);
 }
 
@@ -143,6 +145,7 @@
   margin-top: var(--space-3);
   padding: var(--space-3);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
   box-shadow: var(--shadow-hard);
 }
@@ -152,6 +155,7 @@
   padding: var(--space-1);
   border: var(--border);
   background: var(--color-paper);
+  color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: 900;
 }
@@ -215,6 +219,7 @@
 }
 
 .duel-card.completed {
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
 }
 
@@ -244,6 +249,7 @@
 }
 
 .player-songs.match-winner {
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
 }
 
@@ -294,6 +300,7 @@
 .revealed-star {
   padding: 0 var(--space-1);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-pink);
   font-weight: 900;
 }
@@ -368,7 +375,7 @@
   min-height: var(--tap-target);
   padding: var(--space-1);
   border: var(--border);
-  color: var(--color-ink);
+  color: var(--color-accent-ink);
   background: var(--color-pink);
   box-shadow: var(--shadow-hard);
   font-weight: 900;
@@ -390,6 +397,7 @@
   margin-top: var(--space-3);
   padding: var(--space-2);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-pink);
   font-weight: 700;
 }

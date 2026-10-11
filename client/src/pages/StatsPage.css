@@ -6,6 +6,7 @@
 .stats-hero {
   padding: clamp(var(--space-5), 8vw, var(--space-9)) clamp(var(--space-2), 9vw, var(--space-7));
   border-bottom: var(--divider);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
 }
 
@@ -76,15 +77,17 @@
 
 .podium-place-1 {
   min-height: 270px;
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
 }
 
 .podium-place-2 {
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 
 .podium-place-3 {
-  color: var(--color-ink);
+  color: var(--color-accent-ink);
   background: var(--color-blue);
 }
 
@@ -92,7 +95,7 @@
   padding: var(--space-1);
   border: var(--border);
   background: var(--color-paper);
-  color: var(--color-ink);
+  color: var(--color-text);
   font-size: var(--text-sm);
   font-weight: 900;
   text-transform: uppercase;
@@ -140,6 +143,7 @@
 .ranking-position {
   padding: var(--space-1);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
   text-align: center;
 }
@@ -153,7 +157,7 @@
   padding: var(--space-2);
   border: var(--border);
   background: var(--color-blue);
-  color: var(--color-ink);
+  color: var(--color-accent-ink);
   font-weight: 700;
   line-height: var(--line-relaxed);
 }
@@ -187,6 +191,7 @@
 }
 
 .stats-admin-tools .stats-reset-button {
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 
@@ -242,12 +247,14 @@
 .stats-error {
   padding: var(--space-1);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 
 .stats-form-message.success {
   padding: var(--space-1);
   border: var(--border);
+  color: var(--color-accent-ink);
   background: var(--color-yellow);
 }
 
@@ -264,6 +271,7 @@
 }
 
 .submission-history-item:nth-child(even) {
+  color: var(--color-accent-ink);
   background: var(--color-pink);
 }
 

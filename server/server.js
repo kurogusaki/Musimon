@@ -1,10 +1,13 @@
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-require('dotenv').config();
+const path = require('path');
+require('dotenv').config({ path: path.join(__dirname, '.env') });
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+
+mongoose.set('bufferCommands', false);
 
 // Middleware
 app.use(cors());
@@ -18,11 +21,27 @@ app.get('/', (req, res) => {
   res.send('Musimon API is running...');
 });
 
-// MongoDB Connection
-mongoose.connect(process.env.MONGODB_URI)
-  .then(() => console.log('Connected to MongoDB Atlas'))
-  .catch(err => console.error('MongoDB connection error:', err));
+const startServer = async () => {
+  if (!process.env.MONGODB_URI) {
+    throw new Error('MONGODB_URI is not configured');
+  }
 
-app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  if (!process.env.JWT_SECRET) {
+    throw new Error('JWT_SECRET is not configured');
+  }
+
+  await mongoose.connect(process.env.MONGODB_URI, {
+    serverSelectionTimeoutMS: 5000,
+    family: 4, // Force IPv4 to avoid Windows IPv6 "ghost" connections
+  });
+  console.log('✅ Successfully connected to MongoDB Atlas');
+
+  app.listen(PORT, () => {
+    console.log(`Server running on port ${PORT}`);
+  });
+};
+
+startServer().catch((error) => {
+  console.error('❌ Server startup failed:', error.message);
+  process.exitCode = 1;
 });

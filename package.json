@@ -1,0 +1,19 @@
+{
+  "name": "musimon",
+  "version": "1.0.0",
+  "description": "Music Battle Website",
+  "main": "index.js",
+  "scripts": {
+    "server": "node server/server.js",
+    "client": "npm run dev --prefix client",
+    "dev": "concurrently \"npm run server\" \"npm run client\""
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kurogusaki/Musimon.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs"
+}

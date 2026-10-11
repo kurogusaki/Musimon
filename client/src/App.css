@@ -30,12 +30,9 @@
 }
 
 .brand-mark {
-  display: grid;
   width: var(--tap-target);
   height: var(--tap-target);
-  place-items: center;
-  border: var(--border);
-  background: var(--color-yellow);
+  object-fit: contain;
 }
 
 .main-navigation,

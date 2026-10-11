@@ -16,6 +16,7 @@ app.use(express.json());
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/songs', require('./routes/submissionRoutes'));
 app.use('/api/battles', require('./routes/battleRoutes'));
+app.use('/api/custom-battles', require('./routes/customBattleRoutes'));
 app.use('/api/stats', require('./routes/statsRoutes'));
 
 // Basic Route
@@ -37,7 +38,15 @@ const startServer = async () => {
     family: 4, // Force IPv4 to avoid Windows IPv6 "ghost" connections
   });
   console.log('✅ Successfully connected to MongoDB Atlas');
-  for (const modelName of ['User', 'Submission', 'Tournament', 'BattleMatch', 'BattleVote', 'TournamentReset']) {
+  for (const modelName of [
+    'User',
+    'Submission',
+    'Tournament',
+    'BattleMatch',
+    'BattleVote',
+    'TournamentReset',
+    'CustomLobby',
+  ]) {
     await mongoose.model(modelName).init();
   }
   await provisionAdmin();

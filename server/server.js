@@ -9,10 +9,6 @@ const app = express();
 const PORT = process.env.PORT || 5000;
 let databaseInitialization;
 
-// Middleware
-app.use(cors());
-app.use(express.json());
-
 const initializeDatabase = () => {
   if (!databaseInitialization) {
     databaseInitialization = (async () => {
@@ -51,9 +47,9 @@ const initializeDatabase = () => {
   return databaseInitialization;
 };
 
-app.use((req, res, next) => {
-  initializeDatabase().then(() => next()).catch(next);
-});
+// Middleware
+app.use(cors());
+app.use(express.json());
 
 // Routes
 app.use('/api/auth', require('./routes/authRoutes'));

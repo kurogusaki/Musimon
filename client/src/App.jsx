@@ -14,6 +14,7 @@ import './styles/theme.css';
 import './App.css';
 
 function Navigation({ authStatus, isAdmin, onLogout, isDarkMode, onThemeToggle }) {
+// ... existing Navigation code ...
   return (
     <header className="site-header">
       <Link className="site-brand" to="/" aria-label="Musimon home">

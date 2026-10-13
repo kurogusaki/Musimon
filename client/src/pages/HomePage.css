@@ -116,6 +116,11 @@
 .step-item {
   min-height: 220px;
   padding: var(--space-3);
+  transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.step-item:active {
+  transform: translate(var(--press-offset), var(--press-offset));
 }
 
 .step-item + .step-item {

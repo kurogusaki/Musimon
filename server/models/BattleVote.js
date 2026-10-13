@@ -24,6 +24,7 @@ const battleVoteSchema = new mongoose.Schema({
   },
 }, { timestamps: true });
 
+battleVoteSchema.index({ matchId: 1 });
 battleVoteSchema.index({ matchId: 1, voterId: 1 }, { unique: true });
 
 module.exports = mongoose.model('BattleVote', battleVoteSchema);

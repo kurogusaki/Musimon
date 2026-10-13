@@ -67,7 +67,7 @@ exports.signup = async (req, res) => {
 
     console.error('!!! SIGNUP CRASH !!!');
     console.error('Error:', error);
-    res.status(500).json({ message: 'Server error during signup', error: error.message });
+    res.status(500).json({ message: 'Server error during signup' });
   }
 };
 
@@ -96,6 +96,6 @@ exports.login = async (req, res) => {
     });
   } catch (error) {
     console.error('LOGIN CRASH:', error);
-    res.status(500).json({ message: 'Server error during login', error: error.message });
+    res.status(500).json({ message: 'Server error during login' });
   }
 };

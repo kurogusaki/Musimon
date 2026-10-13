@@ -19,16 +19,20 @@ const provisionAdmin = async () => {
     throw new Error('Admin username must be at least 3 characters and password must be at least 12 characters');
   }
 
-  const user = await User.findOne({ username }) || new User();
-  user.username = username;
-  if (!user.email) {
-    const usernameHash = createHash('sha256').update(username).digest('hex');
-    user.email = `admin-${usernameHash}@musimon.invalid`;
+  const user = await User.findOne({ username });
+  if (user) {
+    console.log(`Admin account "${username}" is already provisioned`);
+    return;
   }
-  user.password = await bcrypt.hash(password, 12);
-  user.role = 'admin';
-  await user.save();
-  console.log(`Admin account "${username}" is ready`);
+
+  const newUser = new User();
+  newUser.username = username;
+  const usernameHash = createHash('sha256').update(username).digest('hex');
+  newUser.email = `admin-${usernameHash}@musimon.invalid`;
+  newUser.password = await bcrypt.hash(password, 12);
+  newUser.role = 'admin';
+  await newUser.save();
+  console.log(`Admin account "${username}" has been provisioned`);
 };
 
 module.exports = provisionAdmin;

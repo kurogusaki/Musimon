@@ -21,7 +21,7 @@ const isDuplicateKeyError = (error) => {
   return error.code === 11000;
 };
 
-const createInitialMatches = async (tournament, submissions) => {
+const createInitialMatches = async (tournament, submissions, session = null) => {
   const entrants = submissions.map((submission) => ({
     userId: submission.userId._id,
     username: submission.userId.username,
@@ -57,17 +57,18 @@ const createInitialMatches = async (tournament, submissions) => {
   });
 
   try {
-    await BattleMatch.bulkWrite(operations, { ordered: false });
+    await BattleMatch.bulkWrite(operations, { ordered: false, session });
   } catch (error) {
     if (!isDuplicateKeyError(error)) throw error;
   }
   await Tournament.updateOne(
     { _id: tournament._id, status: 'building' },
-    { $set: { status: 'in-progress' } }
+    { $set: { status: 'in-progress' } },
+    { session }
   );
 };
 
-const createNextRound = async (tournament, roundMatches) => {
+const createNextRound = async (tournament, roundMatches, session = null) => {
   const winners = roundMatches.map((match) => {
     const winnerId = match.winnerId;
     return match.player1.userId.equals(winnerId) ? match.player1 : match.player2;
@@ -107,7 +108,7 @@ const createNextRound = async (tournament, roundMatches) => {
 
   if (operations.length) {
     try {
-      await BattleMatch.bulkWrite(operations, { ordered: false });
+      await BattleMatch.bulkWrite(operations, { ordered: false, session });
     } catch (error) {
       if (!isDuplicateKeyError(error)) throw error;
     }
@@ -115,57 +116,73 @@ const createNextRound = async (tournament, roundMatches) => {
 
   await Tournament.updateOne(
     { _id: tournament._id, status: 'in-progress', currentRound: tournament.currentRound },
-    { $inc: { currentRound: 1 } }
+    { $inc: { currentRound: 1 } },
+    { session }
   );
 };
 
-const finishTournament = async (tournament, winnerId) => {
-  const session = await mongoose.startSession();
-  try {
-    await session.withTransaction(async () => {
-      const result = await Tournament.updateOne(
-        {
-          _id: tournament._id,
-          status: 'in-progress',
-          currentRound: tournament.currentRound,
-          championId: { $exists: false },
-        },
-        {
-          $set: { status: 'completed', championId: winnerId, completedAt: new Date() },
-        },
-        { session }
-      );
+const finishTournament = async (tournament, winnerId, session = null) => {
+  if (!session) {
+    const innerSession = await mongoose.startSession();
+    try {
+      await innerSession.withTransaction(async () => {
+        await _finishTournament(tournament, winnerId, innerSession);
+      });
+      return;
+    } finally {
+      await innerSession.endSession();
+    }
+  }
+  await _finishTournament(tournament, winnerId, session);
+};
 
-      if (result.modifiedCount) {
-        await User.updateOne({ _id: winnerId }, { $inc: { wins: 1 } }, { session });
-      }
-    });
-  } finally {
-    await session.endSession();
+const _finishTournament = async (tournament, winnerId, session) => {
+  const result = await Tournament.updateOne(
+    {
+      _id: tournament._id,
+      status: 'in-progress',
+      currentRound: tournament.currentRound,
+      championId: { $exists: false },
+    },
+    {
+      $set: { status: 'completed', championId: winnerId, completedAt: new Date() },
+    },
+    { session }
+  );
+
+  if (result.modifiedCount) {
+    await User.updateOne({ _id: winnerId }, { $inc: { wins: 1 } }, { session });
   }
 };
 
 const progressTournament = async (tournamentId) => {
-  for (let step = 0; step < 64; step += 1) {
-    const tournament = await Tournament.findById(tournamentId);
-    if (!tournament || tournament.status !== 'in-progress') return;
+  const session = await mongoose.startSession();
+  try {
+    await session.withTransaction(async () => {
+      for (let step = 0; step < 64; step += 1) {
+        const tournament = await Tournament.findById(tournamentId).session(session);
+        if (!tournament || tournament.status !== 'in-progress') return;
 
-    const roundMatches = await BattleMatch.find({
-      tournamentId,
-      round: tournament.currentRound,
-    }).sort({ position: 1 });
-    if (!roundMatches.length || roundMatches.some((match) => !['completed', 'bye'].includes(match.status))) {
-      return;
-    }
+        const roundMatches = await BattleMatch.find({
+          tournamentId,
+          round: tournament.currentRound,
+        }).sort({ position: 1 }).session(session);
+        if (!roundMatches.length || roundMatches.some((match) => !['completed', 'bye'].includes(match.status))) {
+          return;
+        }
 
-    const winners = roundMatches.map((match) => match.winnerId).filter(Boolean);
-    if (winners.length === 1) {
-      await finishTournament(tournament, winners[0]);
-      return;
-    }
-    if (winners.length < 2) return;
+        const winners = roundMatches.map((match) => match.winnerId).filter(Boolean);
+        if (winners.length === 1) {
+          await finishTournament(tournament, winners[0]);
+          return;
+        }
+        if (winners.length < 2) return;
 
-    await createNextRound(tournament, roundMatches);
+        await createNextRound(tournament, roundMatches, session);
+      }
+    });
+  } finally {
+    await session.endSession();
   }
 };
 

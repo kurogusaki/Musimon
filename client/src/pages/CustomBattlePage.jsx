@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useState } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   chooseCustomWinner,
   createCustomLobby,
@@ -13,6 +13,7 @@ import {
 import './CustomBattlePage.css';
 
 const CustomBattlePage = () => {
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const code = searchParams.get('code') || '';
   const [storedLobby, setLobby] = useState(null);
@@ -25,6 +26,15 @@ const CustomBattlePage = () => {
   const [error, setError] = useState('');
   const lobby = storedLobby?.code === code ? storedLobby : null;
 
+  const handleLobbyLoadError = useCallback((requestError) => {
+    console.error('Could not load custom battle lobby:', requestError);
+    if (requestError.response?.status === 401) {
+      navigate('/', { replace: true });
+      return;
+    }
+    setError(requestError.response?.data?.message || 'Could not load this lobby. Please try again.');
+  }, [navigate]);
+
   const loadLobby = useCallback(async () => {
     if (!code) return;
     try {
@@ -32,12 +42,11 @@ const CustomBattlePage = () => {
       setLobby(data);
       setError('');
     } catch (requestError) {
-      console.error('Could not load custom battle lobby:', requestError);
-      setError(requestError.response?.data?.message || 'Could not load this lobby. Please try again.');
+      handleLobbyLoadError(requestError);
     } finally {
       setLoading(false);
     }
-  }, [code]);
+  }, [code, handleLobbyLoadError]);
 
   useEffect(() => {
     if (!code) return undefined;
@@ -51,8 +60,7 @@ const CustomBattlePage = () => {
       })
       .catch((requestError) => {
         if (isMounted) {
-          console.error('Could not load custom battle lobby:', requestError);
-          setError(requestError.response?.data?.message || 'Could not load this lobby. Please try again.');
+          handleLobbyLoadError(requestError);
         }
       })
       .finally(() => {
@@ -62,7 +70,7 @@ const CustomBattlePage = () => {
     return () => {
       isMounted = false;
     };
-  }, [code]);
+  }, [code, handleLobbyLoadError]);
 
   useEffect(() => {
     if (!code || !lobby || lobby.status === 'completed') return undefined;

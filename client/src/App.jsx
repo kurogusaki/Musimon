@@ -7,6 +7,9 @@ import CustomBattlePage from './pages/CustomBattlePage';
 import HomePage from './pages/HomePage';
 import SubmissionPage from './pages/SubmissionPage';
 import StatsPage from './pages/StatsPage';
+import LegalPage from './pages/LegalPage';
+import NotFoundPage from './pages/NotFoundPage';
+import Footer from './components/Footer';
 import './styles/theme.css';
 import './App.css';
 
@@ -132,13 +135,15 @@ function AppRoutes({ authStatus, isAdmin, onAuthSuccess, onLogout, isDarkMode, o
                 : <Navigate to="/login?redirect=%2Fcustom-battle" replace />
             }
           />
+          <Route path="/legal/:type" element={<LegalPage />} />
           <Route
             path="/stats"
             element={<StatsPage authenticated={authStatus === 'authenticated'} isAdmin={isAdmin} />}
           />
-          <Route path="*" element={<Navigate to="/" replace />} />
+          <Route path="*" element={<NotFoundPage />} />
         </Routes>
       )}
+      <Footer />
     </div>
   );
 }

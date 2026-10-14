@@ -38,5 +38,6 @@ const submissionSchema = new mongoose.Schema({
 
 // Keep one monthly entry per user; each entry contains all three songs.
 submissionSchema.index({ userId: 1, month: 1 }, { unique: true });
+submissionSchema.index({ userId: 1, submittedAt: -1 });
 
 module.exports = mongoose.model('Submission', submissionSchema);
